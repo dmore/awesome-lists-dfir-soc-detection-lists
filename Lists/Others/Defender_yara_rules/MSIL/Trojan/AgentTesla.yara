@@ -6208,6 +6208,28 @@ rule Trojan_MSIL_AgentTesla_TA_2147764993_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_8_1 = {02 02 7b 26 00 00 04 11 00 02 7b 27 00 00 04 5b 11 00 02 7b 27 00 00 04 5d 6f ?? 00 00 0a 7d 2a 00 00 04 38 b4 ff ff ff 11 00 02 7b 29 00 00 04 fe 01 16 fe 01 13 04 38 70 00 00 00 38 30 00 00 00 38 2e 00 00 00 02 02}  //weight: 8, accuracy: Low
+        $x_2_2 = "GetPixel" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_AgentTesla_TA_2147764993_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/AgentTesla.TA!MTB"
+        threat_id = "2147764993"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "AgentTesla"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "12"
         strings_accuracy = "Low"
     strings:
@@ -112347,6 +112369,28 @@ rule Trojan_MSIL_AgentTesla_UX_2147984891_0
     strings:
         $x_8_1 = {20 00 52 02 00 28 ?? 00 00 06 28 ?? 00 00 2b 0a 06 28 ?? 00 00 2b 28 ?? 00 00 0a 0b 07 6f ?? 00 00 0a 17 9a 0c 7e 52 00 00 04 72 4c 0e 00 70 28 ?? 00 00 0a 0d 19 8d ?? 00 00 01 25 16 09 16 9a a2 25 17 09 17 9a a2 25 18 72 7c 0e 00 70 a2 13 04 08 11 04 13 06 11 06 28 ?? 00 00 0a 13 05 02}  //weight: 8, accuracy: Low
         $x_2_2 = "GetPixel" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_AgentTesla_UZ_2147985025_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/AgentTesla.UZ!MTB"
+        threat_id = "2147985025"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "AgentTesla"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {02 02 7b 26 00 00 04 11 00 02 7b 27 00 00 04 5b 11 00 02 7b 27 00 00 04 5d 6f ?? 00 00 0a 7d 2a 00 00 04 38 57 ff ff ff 17 13 03 38 7f ff ff ff 16 13 03 38 23 ff ff ff 00 02}  //weight: 5, accuracy: Low
+        $x_5_2 = {1f 7d 1f 0f 73 46 00 00 0a 6f ?? 00 00 0a 38 c6 04 00 00 19 8d 08 00 00 01 25 16 11 03 16 9a a2 25 17 11 03 17 9a a2 25 18 72 8f 04 00 70 a2 13 04 38 22 f9 ff ff 00 02 7b 19 00 00 04 20 0e 03 00 00 1f 0a}  //weight: 5, accuracy: Low
     condition:
         (filesize < 20MB) and
         (all of ($x*))
